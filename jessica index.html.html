@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Jéssica</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding-top: 120px;
+    max-width: 600px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.caixa {
+    margin-top: 40px;
+    display: inline-block;
+    padding: 20px 40px;
+    border: 1px solid white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.caixa:hover {
+    background: white;
+    color: black;
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: white;
+    font-size: 18px;
+    animation: subir 6s linear infinite;
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Jéssica</h1>
+
+    <p>
+        Eu não sei em que momento você começou  
+        a se tornar tão especial pra mim…  
+        <br><br>
+        mas desde que você apareceu,  
+        tudo ficou mais bonito.
+    </p>
+
+    <div class="caixa" onclick="mostrar()">
+        clique aqui 🤍
+    </div>
+</div>
+
+<script>
+function mostrar() {
+    alert("eu gosto muito de estar com você 🤍");
+}
+
+// cria corações subindo
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "🤍";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 700);
+</script>
+
+</body>
+</html>
